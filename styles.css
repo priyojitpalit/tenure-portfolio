@@ -254,3 +254,29 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
 .reader-topline{background:var(--purple)}
 .main-footer{border-top-color:#e2e9e2}
 :focus-visible{outline-color:#5e998d}
+
+/* Applicant-supplied dossier notice, shown throughout the browsing experience. */
+.dossier-scope-notice{
+  margin:18px clamp(17px,3.5vw,54px) 0;
+  background:#f1f6f1;
+  border:1px solid #dce6dc;
+  border-left:3px solid #668e83;
+  border-radius:9px;
+  padding:13px 17px;
+  color:#364d4b;
+  font-size:12.5px;
+  line-height:1.6;
+}
+.dossier-scope-notice strong{
+  font-weight:750;
+  color:#254c48;
+}
+.dossier-scope-notice p{margin:0}
+.dossier-scope-notice p+p{margin-top:5px}
+.dossier-scope-notice .link-warning{
+  color:#62716e;
+  font-size:11.5px;
+}
+@media(max-width:760px){
+  .dossier-scope-notice{margin:12px 15px 0;padding:11px 12px;font-size:12px}
+}
