@@ -161,6 +161,25 @@ async function start(){
  else if(h.startsWith("document=")){const f=state.files.find(x=>x.id===h.slice(9)||x.originalId===h.slice(9));if(f){state.page=String(f.section);render();openReader(f,true);return}}
  render();
 }
+/* Keep the important scope notice visible on first visit, but out of the way after minimizing it. */
+(function initializePortfolioNotice(){
+ const panel=document.getElementById("portfolio-notice");
+ const minimize=document.getElementById("notice-minimize");
+ const reopen=document.getElementById("notice-reopen");
+ if(!panel||!minimize||!reopen)return;
+ const stateKey="shc-tenure-portfolio-notice-minimized";
+ function setMinimized(value,save=true){
+  panel.hidden=value;
+  reopen.hidden=!value;
+  reopen.setAttribute("aria-expanded",String(!value));
+  if(save){try{sessionStorage.setItem(stateKey,value?"1":"0")}catch(e){}}
+ }
+ let minimized=false;
+ try{minimized=sessionStorage.getItem(stateKey)==="1"}catch(e){}
+ setMinimized(minimized,false);
+ minimize.addEventListener("click",()=>{setMinimized(true);reopen.focus()});
+ reopen.addEventListener("click",()=>{setMinimized(false);minimize.focus()});
+})();
 document.addEventListener("click",e=>{
  const nav=e.target.closest("[data-nav]");if(nav){setPage(nav.dataset.nav);return}
  const term=e.target.closest("[data-open-term]");if(term){openReader(findTerm(term.dataset.openTerm));return}
