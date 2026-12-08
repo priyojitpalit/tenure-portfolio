@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#294950">
   <meta name="description" content="A navigable, evidence-linked tenure and promotion portfolio for Priyojit Palit at Spring Hill College.">
   <title>Tenure & Promotion Portfolio | Priyojit Palit</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207-reader-clean">
+  <link rel="stylesheet" href="./styles.css?v=20261207-floating-notice">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to dossier</a>
@@ -37,15 +37,19 @@
           <span class="edition-pill">2022–2026</span>
         </div>
       </header>
-      <section class="dossier-scope-notice" aria-label="Important notice about this portfolio">
+      <section class="dossier-scope-notice" id="portfolio-notice" aria-labelledby="portfolio-notice-title">
         <span class="dossier-scope-icon" aria-hidden="true">i</span>
         <div class="dossier-scope-body">
           <span class="dossier-scope-kicker">Important · About this portfolio</span>
-          <p class="dossier-scope-heading">Applicant-submitted materials only — not the official review dossier.</p>
+          <p class="dossier-scope-heading" id="portfolio-notice-title">Applicant-submitted materials only — not the official review dossier.</p>
           <p>This website is a supplementary viewing tool for materials submitted by Priyojit Palit. It does not include documents added later in the tenure review process, including reports from the current Divisional Review Committee, the Division Chair's tenure evaluation, or subsequent reviews.</p>
           <p class="link-warning">Documents link to separate applicant-provided viewing copies in Google Drive. Spring Hill College's official review folder remains the authoritative record.</p>
         </div>
+        <button type="button" class="dossier-scope-dismiss" id="notice-minimize" aria-label="Minimize portfolio notice" title="Minimize notice">×</button>
       </section>
+      <button type="button" id="notice-reopen" class="dossier-notice-tab" aria-controls="portfolio-notice" aria-expanded="false" hidden>
+        <span class="dossier-notice-tab-dot" aria-hidden="true">i</span><span>About this portfolio</span>
+      </button>
       <main id="main-content" tabindex="-1">
         <div class="loading-view"><span class="loading-ring"></span><h2>Opening portfolio</h2><p>Reading the evidence inventory…</p></div>
       </main>
@@ -77,6 +81,6 @@
     })();
   </script>
   <!-- Viewing-copy index verified: 188 applicant-supplied document links, original IDs preserved for bookmarks. -->
-  <script src="./app.js?v=20261207-viewing-copy-links" defer></script>
+  <script src="./app.js?v=20261207-floating-notice" defer></script>
 </body>
 </html>
