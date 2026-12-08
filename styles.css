@@ -255,48 +255,56 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
 .main-footer{border-top-color:#e2e9e2}
 :focus-visible{outline-color:#5e998d}
 
-/* Highly visible, accessible scope notice — without altering the portfolio layout.
-   Deployment marker: verified vivid applicant-scope banner. */
+/* Floating applicant-supplied scope notice. The reader remains above it. */
 .dossier-scope-notice{
+  position:fixed;
+  z-index:15;
+  top:95px;
+  right:clamp(18px,3.5vw,58px);
   display:flex;
   align-items:flex-start;
-  gap:16px;
-  margin:19px clamp(17px,3.5vw,54px) 0;
-  padding:19px 23px;
-  background:linear-gradient(112deg,#20515e 0%,#1e5960 50%,#2f7371 100%);
+  gap:14px;
+  width:min(510px,calc(100vw - 330px));
+  max-height:calc(100dvh - 115px);
+  overflow-y:auto;
+  padding:22px 47px 21px 21px;
+  background:linear-gradient(125deg,#20515e 0%,#1e5960 48%,#2c6b6b 100%);
   border:1px solid #1b565d;
-  border-left:6px solid #f5c76c;
-  border-radius:12px;
-  box-shadow:0 10px 28px #193f4627;
+  border-left:5px solid #f5c76c;
+  border-radius:14px;
+  box-shadow:0 22px 58px #102a3261,0 3px 12px #12393d32;
   color:#f4faf6;
-  line-height:1.6;
+  line-height:1.62;
+  animation:dossier-float-in .32s ease-out both;
+}
+@keyframes dossier-float-in{
+  from{opacity:0;transform:translateY(-12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 .dossier-scope-icon{
   display:grid;
   place-items:center;
-  flex:0 0 34px;
-  height:34px;
-  margin-top:3px;
+  flex:0 0 31px;
+  height:31px;
+  margin-top:2px;
   border-radius:50%;
   background:#f5c76c;
   color:#22444b;
-  font-size:21px;
-  font-family:Georgia,serif;
-  font-weight:700;
+  font:700 20px/1 Georgia,serif;
 }
-.dossier-scope-body{min-width:0;max-width:1040px}
+.dossier-scope-body{min-width:0;max-width:100%}
 .dossier-scope-kicker{
   display:block;
-  margin-bottom:3px;
+  margin-bottom:6px;
   color:#ffdf9b;
   text-transform:uppercase;
   font-size:10px;
-  letter-spacing:1.4px;
+  letter-spacing:1.25px;
   font-weight:800;
 }
 .dossier-scope-heading{
-  margin:0 0 6px;
-  color:#ffffff;
+  margin:0 0 9px;
+  color:#fff;
   font-weight:800;
   font-size:16px;
   line-height:1.4;
@@ -304,24 +312,71 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
 .dossier-scope-notice p{margin:0}
 .dossier-scope-notice p:not(.dossier-scope-heading){font-size:12.5px}
 .dossier-scope-notice .link-warning{
-  margin-top:9px;
-  padding-top:9px;
+  margin-top:11px;
+  padding-top:10px;
   border-top:1px solid #d5ede13d;
   color:#d5eee8;
   font-size:11.5px!important;
 }
+.dossier-scope-dismiss{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid #ffffff55;
+  border-radius:8px;
+  background:#ffffff16;
+  color:#fff;
+  font-size:22px;
+  line-height:1;
+}
+.dossier-scope-dismiss:hover{background:#ffffff34}
+.dossier-notice-tab{
+  position:fixed;
+  z-index:15;
+  right:clamp(18px,3.5vw,58px);
+  bottom:24px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 15px 10px 10px;
+  background:#224f5a;
+  color:#fff;
+  border:1px solid #557f7c;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:750;
+  box-shadow:0 9px 28px #183f4950;
+}
+.dossier-notice-tab:hover{background:#2b6770}
+.dossier-notice-tab-dot{
+  width:24px;height:24px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  color:#294950;background:#f5c76c;
+  font:700 16px/1 Georgia,serif;
+}
 @media(max-width:760px){
   .dossier-scope-notice{
-    gap:11px;
-    margin:13px 15px 0;
-    padding:15px 14px;
-    border-left-width:4px;
+    top:77px;
+    left:12px;
+    right:12px;
+    width:auto;
+    max-height:calc(100dvh - 93px);
+    padding:16px 42px 17px 15px;
+    gap:10px;
   }
   .dossier-scope-icon{flex-basis:27px;height:27px;font-size:18px}
   .dossier-scope-heading{font-size:14px}
   .dossier-scope-notice p:not(.dossier-scope-heading){font-size:12px}
-  .dossier-scope-kicker{font-size:9px}
+  .dossier-scope-kicker{font-size:9px;letter-spacing:1px}
+  .dossier-notice-tab{right:15px;bottom:15px}
 }
+@media(prefers-reduced-motion:reduce){.dossier-scope-notice{animation:none}}
 
 /* Explain sign-in failures in embedded Google Drive previews without obscuring the document. */
 .preview-access-note{
