@@ -322,3 +322,14 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
   .dossier-scope-notice p:not(.dossier-scope-heading){font-size:12px}
   .dossier-scope-kicker{font-size:9px}
 }
+
+/* Explain sign-in failures in embedded Google Drive previews without obscuring the document. */
+.preview-access-note{
+  background:#fff6e2;
+  color:#5b4b29;
+  border-top:1px solid #f0dfb8;
+  border-bottom:1px solid #f0dfb8;
+  font-size:12px;
+  line-height:1.55;
+}
+.preview-access-note strong{color:#4e3d1b;font-weight:750}
