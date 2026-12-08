@@ -255,28 +255,69 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
 .main-footer{border-top-color:#e2e9e2}
 :focus-visible{outline-color:#5e998d}
 
-/* Applicant-supplied dossier notice, shown throughout the browsing experience. */
+/* Highly visible, accessible scope notice — without altering the portfolio layout. */
 .dossier-scope-notice{
-  margin:18px clamp(17px,3.5vw,54px) 0;
-  background:#f1f6f1;
-  border:1px solid #dce6dc;
-  border-left:3px solid #668e83;
-  border-radius:9px;
-  padding:13px 17px;
-  color:#364d4b;
-  font-size:12.5px;
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  margin:19px clamp(17px,3.5vw,54px) 0;
+  padding:19px 23px;
+  background:linear-gradient(112deg,#20515e 0%,#1e5960 50%,#2f7371 100%);
+  border:1px solid #1b565d;
+  border-left:6px solid #f5c76c;
+  border-radius:12px;
+  box-shadow:0 10px 28px #193f4627;
+  color:#f4faf6;
   line-height:1.6;
 }
-.dossier-scope-notice strong{
-  font-weight:750;
-  color:#254c48;
+.dossier-scope-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  height:34px;
+  margin-top:3px;
+  border-radius:50%;
+  background:#f5c76c;
+  color:#22444b;
+  font-size:21px;
+  font-family:Georgia,serif;
+  font-weight:700;
+}
+.dossier-scope-body{min-width:0;max-width:1040px}
+.dossier-scope-kicker{
+  display:block;
+  margin-bottom:3px;
+  color:#ffdf9b;
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:1.4px;
+  font-weight:800;
+}
+.dossier-scope-heading{
+  margin:0 0 6px;
+  color:#ffffff;
+  font-weight:800;
+  font-size:16px;
+  line-height:1.4;
 }
 .dossier-scope-notice p{margin:0}
-.dossier-scope-notice p+p{margin-top:5px}
+.dossier-scope-notice p:not(.dossier-scope-heading){font-size:12.5px}
 .dossier-scope-notice .link-warning{
-  color:#62716e;
-  font-size:11.5px;
+  margin-top:9px;
+  padding-top:9px;
+  border-top:1px solid #d5ede13d;
+  color:#d5eee8;
+  font-size:11.5px!important;
 }
 @media(max-width:760px){
-  .dossier-scope-notice{margin:12px 15px 0;padding:11px 12px;font-size:12px}
+  .dossier-scope-notice{
+    gap:11px;
+    margin:13px 15px 0;
+    padding:15px 14px;
+    border-left-width:4px;
+  }
+  .dossier-scope-icon{flex-basis:27px;height:27px;font-size:18px}
+  .dossier-scope-heading{font-size:14px}
+  .dossier-scope-notice p:not(.dossier-scope-heading){font-size:12px}
+  .dossier-scope-kicker{font-size:9px}
 }
