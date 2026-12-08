@@ -121,7 +121,7 @@ function openReader(file,restore=false){
  state.current=file;
  $("#reader-title").textContent=file.title;
  $("#reader-path").textContent=(file.path||[]).slice(0,-1).join(" / ");
- $("#reader-subtitle").textContent=SECTIONS[file.section].name+" · Original Drive file";
+ $("#reader-subtitle").textContent=SECTIONS[file.section].name+" · Applicant viewing copy";
  $("#reader-external").href=original(file);
  $("#reader-frame").src=preview(file);
  $("#reader-save").textContent=state.saved.has(file.id)?"★ Saved":"☆ Save";
@@ -153,12 +153,12 @@ async function start(){
   if(s.files.length!==EXPECTED[i]||(s.errors||[]).length||(s.unscanned||[]).length)state.partial=true;
  });
  state.files=state.parts.flatMap(s=>s.files);
- try{const old=JSON.parse(localStorage.getItem("shc-tenure-saved")||"[]");state.saved=new Set(Array.isArray(old)?old:[])}catch(e){}
+ try{const old=JSON.parse(localStorage.getItem("shc-tenure-saved")||"[]");state.saved=new Set(Array.isArray(old)?old.map(id=>state.files.find(f=>f.originalId===id)?.id||id):[])}catch(e){}
  nav();
  const h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith("section=")){const n=Number(h.slice(8));if(Number.isInteger(n)&&n>=0&&n<8)state.page=String(n)}
  else if(h==="saved")state.page="saved";
- else if(h.startsWith("document=")){const f=state.files.find(x=>x.id===h.slice(9));if(f){state.page=String(f.section);render();openReader(f,true);return}}
+ else if(h.startsWith("document=")){const f=state.files.find(x=>x.id===h.slice(9)||x.originalId===h.slice(9));if(f){state.page=String(f.section);render();openReader(f,true);return}}
  render();
 }
 document.addEventListener("click",e=>{
@@ -193,6 +193,6 @@ window.addEventListener("hashchange",()=>{
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==="overview"||h==="saved")setPage(h);
  else if(h.startsWith("section=")){const n=Number(h.slice(8));if(Number.isInteger(n)&&n>=0&&n<8)setPage(String(n))}
- else if(h.startsWith("document=")){const f=state.files.find(f=>f.id===h.slice(9));if(f){state.page=String(f.section);render();openReader(f,true)}}
+ else if(h.startsWith("document=")){const f=state.files.find(f=>f.id===h.slice(9)||f.originalId===h.slice(9));if(f){state.page=String(f.section);render();openReader(f,true)}}
 });
 start().catch(err=>{$("#main-content").innerHTML='<div class="container"><div class="empty-state"><h3>Portfolio data unavailable</h3><p>Reload the page or use the original SHC Drive folder.</p></div></div>';});
