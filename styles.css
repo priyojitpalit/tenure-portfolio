@@ -255,7 +255,8 @@ details.tree-node[open] > summary:before{transform:rotate(90deg)}
 .main-footer{border-top-color:#e2e9e2}
 :focus-visible{outline-color:#5e998d}
 
-/* Highly visible, accessible scope notice — without altering the portfolio layout. */
+/* Highly visible, accessible scope notice — without altering the portfolio layout.
+   Deployment marker: verified vivid applicant-scope banner. */
 .dossier-scope-notice{
   display:flex;
   align-items:flex-start;
